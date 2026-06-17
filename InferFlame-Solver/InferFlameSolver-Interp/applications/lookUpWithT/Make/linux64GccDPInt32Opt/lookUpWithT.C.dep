@@ -1,0 +1,6 @@
+$(OBJECTS_DIR)/lookUpWithT.C.dep: \
+lookUpWithT.C \
+/mnt/d/Desktop/InferFlame-v1.0/InferFlameSolver/InferFlameSolverCPU/src/lnInclude/InferFlameManager.h \
+
+/mnt/d/Desktop/InferFlame-v1.0/InferFlameSolver/InferFlameSolverCPU/src/lnInclude/InferFlameManager.h :
+

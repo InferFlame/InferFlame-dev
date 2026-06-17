@@ -1,0 +1,3 @@
+absorptionEmissionModels/greyMeanInferFlame/greyMeanInferFlame.C
+
+LIB = $(InferFlame_LIBBIN)/libInferFlameRadiationModels

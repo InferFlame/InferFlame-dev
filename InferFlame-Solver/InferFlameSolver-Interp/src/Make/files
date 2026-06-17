@@ -1,0 +1,9 @@
+InferFlameManager/InferFlameManager.C
+InferFlameComb/InferFlameCombs.C
+InferFlameCombNonAdiabatic/InferFlameCombNonAdiabatics.C
+InferFlameCombNonAdiabaticT/InferFlameCombNonAdiabaticTs.C
+
+
+LIB = $(InferFlame_LIBBIN)/libInferFlameModels
+
+

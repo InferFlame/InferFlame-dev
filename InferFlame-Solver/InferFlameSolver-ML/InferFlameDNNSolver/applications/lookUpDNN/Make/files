@@ -1,0 +1,3 @@
+lookUpDNN.C
+
+EXE = $(InferFlame_APPBIN)/lookUpDNN

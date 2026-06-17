@@ -1,0 +1,98 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Website:  https://openfoam.org
+    \\  /    A nd           | Version:  7
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    location    "0";
+    object      T;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+dimensions      [0 0 0 1 0 0 0];
+
+internalField   uniform 500;
+
+boundaryField
+{
+    WALL
+    {
+        type            fixedValue;
+        value           uniform 500;
+    }
+    
+    RIGHT-OUTLET
+    {
+        type            zeroGradient;
+    }
+    
+    SIDE-WALL
+    {
+        type            fixedValue;
+        value           uniform 500;
+    }
+    
+    WALL_DILUTION1
+    {
+        type            zeroGradient;
+    }
+    WALL_OXIDIZER
+    {
+        type            zeroGradient;
+    }
+    
+    WALL_DILUTION2
+    {
+        type            zeroGradient;
+    }
+    
+    INLET_FUEL
+    {
+        type            fixedValue;
+        value           uniform 500;
+    }
+    
+    INLET_DILUTION1
+    {
+        type            fixedValue;
+        value           uniform 500;
+    }
+    
+    INLET_DILUTION2
+    {
+        type            fixedValue;
+        value           uniform 500;
+    }
+    INLET_OXIDIZER
+    {
+        type            fixedValue;
+        value           uniform 500;
+    }
+    OUTLET
+    {
+        type            zeroGradient;
+    }
+    AXIS
+    {
+        type            symmetryPlane;
+    }
+    frontAndBackPlanes
+    {
+        type            empty;
+    }
+    frontAndBackPlanes_pos
+    {
+        type            wedge;
+    }
+    frontAndBackPlanes_neg
+    {
+        type            wedge;
+    }
+}
+// ************************************************************************* //

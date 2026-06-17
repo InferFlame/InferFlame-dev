@@ -1,0 +1,5 @@
+InferFlameManagerNNCPU.C
+InferFlameInference.C
+InferFlameCombNNs.C
+
+LIB = $(InferFlame_LIBBIN)/libInferFlameCPUNNModels

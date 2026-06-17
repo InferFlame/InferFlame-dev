@@ -1,0 +1,9 @@
+wclean $InferFlame_SRC
+wclean $InferFlame_SRC/radiationModels
+wclean $InferFlame_APP/InferFlameFoam
+wclean $InferFlame_APP/rhoInferFlameFoam
+wclean $InferFlame_APP/lookUp
+wclean $InferFlame_APP/lookUpWithT
+wclean LEMOSinflowGeneratorMod
+
+rm -rf platforms

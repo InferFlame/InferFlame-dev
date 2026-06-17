@@ -1,0 +1,3 @@
+InferFlameFoam.C
+
+EXE = $(InferFlame_APPBIN)/InferFlameFoam

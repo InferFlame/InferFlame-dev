@@ -1,0 +1,3 @@
+lookUpWithT.C
+
+EXE = $(InferFlame_APPBIN)/lookUpWithT

@@ -1,0 +1,7 @@
+EXE_INC = \
+    -I$(InferFlame_SRC)/lnInclude \
+    -O3 -Wall -Wextra              
+
+EXE_LIBS = \
+    $(InferFlame_LIBBIN)/libInferFlameModels.so
+    

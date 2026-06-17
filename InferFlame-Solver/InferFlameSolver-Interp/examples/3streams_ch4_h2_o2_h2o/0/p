@@ -1,0 +1,113 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Website:  https://openfoam.org
+    \\  /    A nd           | Version:  7
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    location    "0";
+    object      p;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+dimensions      [1 -1 -2 0 0 0 0];  // kg/m-s² (Pa)
+
+internalField   uniform 101325.0;
+
+boundaryField
+{
+    WALL
+    {
+        type            zeroGradient;
+    }
+    SIDE-WALL
+    {
+        type            zeroGradient;
+    }
+    RIGHT-OUTLET
+    {
+        type            waveTransmissive;
+        gamma           1.4;
+        lInf            1;
+        fieldInf        101325.0;
+        value           $internalField;
+    }
+    WALL_DILUTION1
+    {
+        type            zeroGradient;
+    }
+    WALL_OXIDIZER
+    {
+        type            zeroGradient;
+    }
+    WALL_DILUTION2
+    {
+        type            zeroGradient;
+    }
+    INLET_FUEL
+    {
+        type            waveTransmissive;
+        gamma           1.4;
+        lInf            1;
+        fieldInf        101325.0;
+        value           $internalField;
+    }
+    INLET_DILUTION1
+    {
+        type            waveTransmissive;
+        gamma           1.4;
+        lInf            1;
+        fieldInf        101325.0;
+        value           $internalField;
+    }
+    INLET_DILUTION2
+    {
+        type            waveTransmissive;
+        gamma           1.4;
+        lInf            1;
+        fieldInf        101325.0;
+        value           $internalField;
+    }
+    INLET_OXIDIZER
+    {
+        type            waveTransmissive;
+        gamma           1.4;
+        lInf            1;
+        fieldInf        101325.0;
+        value           $internalField;
+    }
+    OUTLET
+    {
+        type            waveTransmissive;
+        gamma           1.4;
+        lInf            1;
+        fieldInf        101325.0;
+        value           $internalField;
+    }
+    AXIS
+    {
+        type            waveTransmissive;
+        gamma           1.4;
+        lInf            1;
+        fieldInf        101325.0;
+        value           $internalField;       
+    }
+    frontAndBackPlanes
+    {
+        type            empty;
+    }
+    frontAndBackPlanes_pos
+    {
+        type            wedge;
+    }
+    frontAndBackPlanes_neg
+    {
+        type            wedge;
+    }
+}
+// ************************************************************************* //

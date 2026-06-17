@@ -1,0 +1,3 @@
+rhoInferFlameFoam.C
+
+EXE = $(FOAM_APPBIN)/rhoInferFlameFoam

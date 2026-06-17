@@ -1,0 +1,7 @@
+wmake $InferFlame_SRC
+wmake $InferFlame_SRC/radiationModels
+wmake $InferFlame_APP/InferFlameFoam
+wmake $InferFlame_APP/rhoInferFlameFoam
+wmake $InferFlame_APP/lookUp
+wmake $InferFlame_APP/lookUpWithT
+wmake LEMOSinflowGeneratorMod

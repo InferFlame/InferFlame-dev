@@ -1,0 +1,115 @@
+# ==============================================
+# ==============================================
+
+[paths]
+reaction_mechanism = "mech/Conaire2004.yaml"
+
+[sim]
+flame_type = "CounterflowDiffusionFlame"
+# flame_type = "FreeFlame"
+
+three_stream_enabled = false
+
+adiabatic = false 
+
+[thermo]
+pressure = 101325.0
+
+
+# ==============================================
+# ==============================================
+
+[stream_species]
+fuel = "H2:1"
+
+oxidizer = "O2:1"
+
+dilution = "H2O:1"
+
+[stream_temperature]
+fuel = 400
+
+oxidizer = 400
+
+dilution = 400
+
+# ==============================================
+# ==============================================
+
+[compute_sim]
+num_of_non_adiabatic_flamelet = 50
+
+num_of_adiabatic_flamelet = 2
+
+T_increase = 1e-5
+
+DD_enabled = false
+
+soret_enabled = false
+
+processor_num = 8
+
+third_stream_num = 25
+
+# ==============================================
+# ==============================================
+
+[interpolate_grid_points]
+He = 300
+PV = 400
+Z = 400
+
+[interpolate_grid_power]
+He = 1.0
+PV = 1.0
+Z = 2.0
+Z2 = 1.0
+
+[interpolate_pv_coefficients]
+H2O = 1.0
+H2 = 1.0
+
+[interpolate_species_list]
+species = ["O2","H2O", "OH", "H2", "H"]
+
+# [interpolate_beta_pdf]
+
+# [interpolate_boundary_control]
+
+# [excluded_variables]
+
+[source_options]
+source_interpolation = true
+
+[H_options]
+H_extrapolate = false
+
+[interpolate_slice_dims]
+1 = -1
+
+# ==============================================
+# ==============================================
+[training]
+batch_size = 40000
+lr = 0.0002
+weight_decay = 0
+warmup_epochs = 10
+print_interval = 1
+num_workers = 32
+pin_memory = true
+use_amp = false
+
+[training.model_architecture.special]
+hidden_layers = [40, 40, 40, 40, 40]
+activation = "GELU"
+num_epochs = 20
+
+[training.model_architecture.species]
+hidden_layers = [40, 40, 40, 40, 40]
+activation = "GELU"
+num_epochs = 20
+
+[training.model_architecture.other]
+hidden_layers = [40, 40, 40, 40]
+activation = "GELU"
+num_epochs = 20

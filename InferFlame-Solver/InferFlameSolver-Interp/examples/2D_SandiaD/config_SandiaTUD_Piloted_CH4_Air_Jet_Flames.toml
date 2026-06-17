@@ -1,0 +1,129 @@
+# NOTE: This is the tabulation configuration for this CPU example.
+# Build the required InferFlame database from this file before running rhoInferFlameFoam.
+
+# ==============================================
+# ==============================================
+
+[paths]
+reaction_mechanism = "mech/DRM19.yaml"
+
+[sim]
+flame_type = "CounterflowDiffusionFlame"
+three_stream_enabled = false
+adiabatic = true
+
+[thermo]
+pressure = 101325.0
+
+
+# ==============================================
+# ==============================================
+
+[stream_species]
+fuel    = "CH4: 1"
+
+oxidizer = "O2:0.21, N2:0.79"
+
+dilution = "H2O:1"
+
+[stream_temperature]
+fuel    = 294
+oxidizer = 291
+dilution = 600
+
+
+# ==============================================
+# ==============================================
+
+[compute_sim]
+num_of_non_adiabatic_flamelet = 8
+num_of_adiabatic_flamelet     = 2
+T_increase = 1e-5
+DD_enabled = false
+soret_enabled = false
+processor_num = -1
+third_stream_num = 25
+
+
+# ==============================================
+# ==============================================
+[training]
+batch_size = 40000
+lr = 0.0002
+weight_decay = 0.0
+warmup_epochs = 10
+print_interval = 1
+num_workers = 32
+pin_memory = true
+use_amp = false
+min_lr = 5e-8
+
+[training.train_switch]
+train_special = true
+train_species = true
+train_other = true
+
+[training.excluded_variables]
+special = ['He']
+species = []
+other = []
+
+[training.model_architecture.special]
+hidden_layers = [40, 40, 40, 40, 40]
+activation = "GELU"
+num_epochs = 20
+
+[training.model_architecture.species]
+hidden_layers = [40, 40, 40, 40, 40]
+activation = "GELU"
+num_epochs = 20
+
+[training.model_architecture.other]
+hidden_layers = [40, 40, 40, 40]
+activation = "GELU"
+num_epochs = 20
+
+[training.critical_species]
+critical_radicals = ["OH"]
+critical_pollutants = []
+critical_weight = 2
+normal_weight = 1.0
+
+
+# ==============================================
+# ==============================================
+
+[interpolate_grid_points]
+PV = 100
+Z  = 120
+Z2 = 25
+
+[interpolate_grid_power]
+He = 1.0
+PV = 1.2
+Z  = 1.2
+Z2 = 1.0
+
+[interpolate_pv_coefficients]
+CO2 = 1.0
+CO  = 1.0
+H2O = 1.0
+H2  = 0.0
+
+[interpolate_species_list]
+species = ["CH4", "O2", "CO2", "H2O", "OH", "CO", "H2"]
+
+[interpolate_beta_pdf]
+Z = 20
+
+[excluded_variables]
+variables = ['He']
+
+[source_options]
+source_interpolation = true
+
+[H_options]
+H_extrapolate = true
+
+[interpolate_slice_dims]
+1 = 0

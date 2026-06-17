@@ -1,0 +1,31 @@
+{
+  "input_mean": [
+    0.33375104428316016,
+    -3368295.501870303,
+    0.7037408416884986
+  ],
+  "input_std": [
+    0.2989353288869663,
+    3151534.474386957,
+    0.3532587484802778
+  ],
+  "output_mean": [
+    826.7671547621962
+  ],
+  "output_std": [
+    2684.5987356368123
+  ],
+  "indices": [
+    0
+  ],
+  "input_dim": 3,
+  "output_dim": 1,
+  "hidden_layers": [
+    40,
+    40,
+    40,
+    40,
+    40
+  ],
+  "note": "indices are relative to the filtered state variables (after removing control variables and excluded variables)"
+}

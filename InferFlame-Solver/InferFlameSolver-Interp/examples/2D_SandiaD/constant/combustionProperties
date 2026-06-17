@@ -1,0 +1,31 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Website:  https://openfoam.org
+    \\  /    A nd           | Version:  7
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "constant";
+    object      combustionProperties;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+combustionModel  InferFlameComb;
+
+InferFlameCombCoeffs
+{  
+    InferFlameDir              "database";	
+    mapNameToName
+    {
+    	alpha    		    thermo:alpha;
+        mu               	thermo:mu;
+        psi              	thermo:psi;
+    }
+
+}
+// ************************************************************************* //

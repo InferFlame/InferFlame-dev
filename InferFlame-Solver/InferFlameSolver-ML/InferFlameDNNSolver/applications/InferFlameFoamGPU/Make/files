@@ -1,0 +1,3 @@
+InferFlameFoamGPU.C
+
+EXE = $(DF_APPBIN)/InferFlameFoamGPU

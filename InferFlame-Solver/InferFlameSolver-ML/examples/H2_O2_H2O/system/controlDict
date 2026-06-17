@@ -1,0 +1,103 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Website:  https://openfoam.org
+    \\  /    A nd           | Version:  7
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version         2;
+    format          ascii;
+    class           dictionary;
+    location        "system";
+    object          controlDict;
+}
+
+application     InferFlameFoam;
+
+startFrom       latestTime;
+
+startTime       0;
+
+stopAt          endTime;
+//stopAt          writeNow;
+
+endTime         10;
+
+deltaT          1e-6;
+
+writeControl    adjustableRunTime;
+
+writeInterval   0.02;
+
+purgeWrite      0;
+
+writeFormat             ascii;
+
+writePrecision          14;
+
+writeCompression off;
+
+timeFormat      general;
+
+timePrecision   6;
+
+runTimeModifiable true;
+
+adjustTimeStep  no;
+
+//adjustTimeStep  yes;
+
+maxCo           0.4;
+
+maxAlphaCo      1;
+
+maxDeltaT       1;
+
+writeFields    (psi__);
+
+
+functions
+{
+    fieldAverage2
+    {
+        type            fieldAverage;
+        functionObjectLibs ("libfieldFunctionObjects.so");
+        enabled         true;
+        timeStart 0.08;
+        timeEnd   10.;
+        outputControl   outputTime; //timeStep;
+
+        fields
+        (
+            H2       { mean on; prime2Mean off; base time; }
+            HRR      { mean on; prime2Mean off; base time; }
+            Qdot      { mean on; prime2Mean off; base time; }
+            He       { mean on; prime2Mean off; base time; }
+            N2       { mean on; prime2Mean off; base time; }
+            O2       { mean on; prime2Mean off; base time; }
+            OH       { mean on; prime2Mean off; base time; }
+            H       { mean on; prime2Mean off; base time; }
+            H2O       { mean on; prime2Mean off; base time; }
+            CO       { mean on; prime2Mean off; base time; }
+            CO2       { mean on; prime2Mean off; base time; }
+            CH4       { mean on; prime2Mean off; base time; }
+            CH2O       { mean on; prime2Mean off; base time; }
+            CV0       { mean on; prime2Mean off; base time; }
+            CV1       { mean on; prime2Mean off; base time; }
+            CV2       { mean on; prime2Mean off; base time; }
+            CV3       { mean on; prime2Mean off; base time; }
+            varCV1       { mean on; prime2Mean off; base time; }
+            SOURCE_CV2 { mean on; prime2Mean off; base time; }
+            T        { mean on; prime2Mean off; base time; }
+            U        { mean on; prime2Mean on;  base time; } 
+            a        { mean on; prime2Mean off; base time; }
+            qem      { mean on; prime2Mean off; base time; }
+            qin      { mean on; prime2Mean off; base time; }
+            qr       { mean on; prime2Mean off; base time; }
+            G       { mean on; prime2Mean off; base time; }
+        );
+    }
+}
+// ************************************************************************* //
